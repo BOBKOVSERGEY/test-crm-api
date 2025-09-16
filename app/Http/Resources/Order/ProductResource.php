@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Http\Resources\Order;
+
+use App\Models\OrderProduct;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/** @property-read OrderProduct $resource */
+final class ProductResource extends JsonResource
+{
+    /** @return array<string, mixed> */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id'       => $this->resource->id,
+            'name'     => $this->resource->name,
+            'quantity' => $this->resource->quantity,
+            'unit'     => $this->resource->unitRu,
+        ];
+    }
+}
