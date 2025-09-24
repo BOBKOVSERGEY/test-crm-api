@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\V1\Auth\AuthenticatedUserController;
+use App\Http\Controllers\V1\Auth\LogoutController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -18,5 +19,7 @@ Route::middleware(['auth:sanctum'])->group(static function (): void {
         path: 'routes/api/v1/customers.php'
     ));
     Route::get('/user', AuthenticatedUserController::class);
+
+    Route::post('logout', LogoutController::class)->name('logout');
 });
 
