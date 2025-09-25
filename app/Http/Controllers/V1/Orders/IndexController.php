@@ -20,15 +20,16 @@ final class IndexController
             return QueryBuilder::for(Order::class)
                 ->allowedFilters([
                     AllowedFilter::exact('status'),
-                    AllowedFilter::callback('date', fn($q, $value) =>
-                    $q->whereDate('created_at', $value)
+                    AllowedFilter::callback('date_from', fn($q, $value) => $q->whereDate('created_at', '>=', $value)
+                    ),
+                    AllowedFilter::callback('date_to', fn($q, $value) => $q->whereDate('created_at', '<=', $value)
                     ),
                     AllowedFilter::callback('search', function ($q, $value) {
-                        $q->whereHas('customer', function($q) use ($value) {
+                        $q->whereHas('customer', function ($q) use ($value) {
                             $q->where('fullname', 'like', "%{$value}%")
                                 ->orWhere('company', 'like', "%{$value}%")
                                 ->orWhere('phone', 'like', "%{$value}%");
-                        })->orWhereHas('products', function($q) use ($value) {
+                        })->orWhereHas('products', function ($q) use ($value) {
                             $q->where('name', 'like', "%{$value}%");
                         });
                     }),
@@ -49,10 +50,10 @@ final class IndexController
             ->toArray();
 
         $stats = [
-            'total'       => array_sum($statsData),
-            'new'         => $statsData['new'] ?? 0,
+            'total' => array_sum($statsData),
+            'new' => $statsData['new'] ?? 0,
             'in_progress' => $statsData['in_progress'] ?? 0,
-            'done'        => $statsData['done'] ?? 0,
+            'done' => $statsData['done'] ?? 0,
         ];
 
         return OrderResource::collection($orders)
